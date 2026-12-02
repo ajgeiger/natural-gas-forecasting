@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+# torch must load before other native libraries on Windows or c10.dll fails (WinError 1114)
+import torch  # noqa: F401  # isort: skip
+
 import logging
 from datetime import date
 from pathlib import Path
